@@ -1,10 +1,14 @@
-import org.springframework.beans.factory.annotation.Autowired;
+package com.klef.jfsd.exam;
+
 import org.springframework.stereotype.Service;
 
 @Service
 public class OrderService {
-    @Autowired
-    private OrderRepository orderRepository;
+    private final OrderRepository orderRepository;
+
+    public OrderService(OrderRepository orderRepository) {
+        this.orderRepository = orderRepository;
+    }
 
     public Order addOrder(Order order) {
         return orderRepository.save(order);
